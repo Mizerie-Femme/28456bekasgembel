@@ -1,0 +1,23 @@
+# Dependency Node.js
+node_modules/
+package-lock.json
+
+# File rahasia / kredensial (Wajib!)
+.env
+.env.*
+*.json
+!package.json
+
+# File gambar sementara / katalog
+*.jpg
+*.jpeg
+*.png
+*.webp
+temp/
+tmp/
+output/
+
+# Log & sistem
+*.log
+.DS_Store
+Thumbs.db
