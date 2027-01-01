@@ -1,0 +1,34 @@
+name: bekasgembel
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install library
+        run: npm install
+
+      - name: Jalankan bot
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_CHANNEL_INBOX: ${{ secrets.DISCORD_CHANNEL_INBOX }}
+          DISCORD_CHANNEL_PREVIEW: ${{ secrets.DISCORD_CHANNEL_PREVIEW }}
+          DISCORD_CHANNEL_LOG: ${{ secrets.DISCORD_CHANNEL_LOG }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          META_LONG_LIVED_TOKEN: ${{ secrets.META_LONG_LIVED_TOKEN }}
+        run: node index.js
