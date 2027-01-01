@@ -23,8 +23,11 @@ jobs:
       - name: Jalankan bot
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
-          DISCORD_CHANNEL_INBOX: ${{ secrets.DISCORD_CHANNEL_INBOX }}
+          DISCORD_CHANNEL_FOTO: ${{ secrets.DISCORD_CHANNEL_FOTO }}
+          DISCORD_CHANNEL_COPYWRITING: ${{ secrets.DISCORD_CHANNEL_COPYWRITING }}
+          DISCORD_CHANNEL_VISUAL: ${{ secrets.DISCORD_CHANNEL_VISUAL }}
           DISCORD_CHANNEL_PREVIEW: ${{ secrets.DISCORD_CHANNEL_PREVIEW }}
+          DISCORD_CHANNEL_DESKRIPSI: ${{ secrets.DISCORD_CHANNEL_DESKRIPSI }}
           DISCORD_CHANNEL_LOG: ${{ secrets.DISCORD_CHANNEL_LOG }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
